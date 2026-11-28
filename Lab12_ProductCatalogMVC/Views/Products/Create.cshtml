@@ -1,0 +1,5 @@
+@model ProductInputModel
+@{
+    ViewData["Title"] = "Створити товар";
+}
+<div class="panel narrow"><h1>Новий товар</h1><form method="post" asp-action="Create"><partial name="_ProductForm" model="Model" /></form></div>

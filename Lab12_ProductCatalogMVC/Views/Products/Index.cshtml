@@ -1,0 +1,23 @@
+@model IReadOnlyList<Product>
+@{
+    ViewData["Title"] = "Каталог товарів";
+}
+<section class="hero"><p class="eyebrow">ЛАБОРАТОРНА РОБОТА №12</p><h1>Каталог товарів</h1><p>Демонстраційний вебзастосунок із базою даних, пошуком і ролями користувачів.</p></section>
+<form method="get" asp-action="Index" class="filters">
+    <input name="search" value="@ViewBag.Search" placeholder="Пошук за назвою" aria-label="Пошук" />
+    <select name="category" asp-items="ViewBag.Categories"><option value="">Усі категорії</option></select>
+    <select name="sort"><option value="name">Назва ↑</option><option value="name_desc">Назва ↓</option><option value="price">Ціна ↑</option><option value="price_desc">Ціна ↓</option></select>
+    <button type="submit">Знайти</button>
+    <a class="plain" asp-action="Index">Скинути</a>
+</form>
+<p class="muted">Знайдено записів: @Model.Count</p>
+<div class="cards">
+    @foreach (var item in Model)
+    {
+        <article class="card"><span class="pill">@item.Category?.Name</span><h2>@item.Name</h2><p>@item.Description</p><p class="price">@item.Price.ToString("N2") грн</p><a asp-action="Details" asp-route-id="@item.Id">Переглянути деталі</a></article>
+    }
+</div>
+@if (Model.Count == 0)
+{
+    <p class="empty">За вибраними умовами товарів не знайдено.</p>
+}

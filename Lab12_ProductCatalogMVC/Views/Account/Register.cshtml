@@ -1,0 +1,9 @@
+@model RegisterInput
+@{
+    ViewData["Title"] = "Реєстрація";
+}
+<div class="panel narrow"><h1>Реєстрація</h1><form method="post" asp-action="Register"><div asp-validation-summary="All" class="error"></div>
+<div class="field"><label asp-for="Email">E-mail</label><input asp-for="Email"/><span asp-validation-for="Email" class="error"></span></div>
+<div class="field"><label asp-for="Password">Пароль</label><input asp-for="Password"/><span asp-validation-for="Password" class="error"></span></div>
+<div class="field"><label asp-for="ConfirmPassword">Підтвердження пароля</label><input asp-for="ConfirmPassword"/><span asp-validation-for="ConfirmPassword" class="error"></span></div>
+<button type="submit">Зареєструватися</button></form></div>

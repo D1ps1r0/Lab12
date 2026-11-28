@@ -1,0 +1,8 @@
+@model LoginInput
+@{
+    ViewData["Title"] = "Вхід";
+}
+<div class="panel narrow"><h1>Вхід</h1><form method="post" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl"><div asp-validation-summary="All" class="error"></div>
+<div class="field"><label asp-for="Email">E-mail</label><input asp-for="Email"/><span asp-validation-for="Email" class="error"></span></div>
+<div class="field"><label asp-for="Password">Пароль</label><input asp-for="Password"/><span asp-validation-for="Password" class="error"></span></div>
+<button type="submit">Увійти</button></form><p><a asp-action="Register">Створити обліковий запис</a></p></div>

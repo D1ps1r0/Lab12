@@ -1,0 +1,37 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>@ViewData["Title"] · Lab 12</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <nav class="nav wrapper">
+            <a class="logo" asp-controller="Products" asp-action="Index">⌘ C# Catalog</a>
+            <div class="navlinks">
+                <a asp-controller="Products" asp-action="Index">Каталог</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Products" asp-action="Create">Додати товар</a>
+                }
+                @if (SignInManager.IsSignedIn(User))
+                {
+                    <span class="user">@User.Identity?.Name</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post"><button class="link-button" type="submit">Вийти</button></form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Увійти</a>
+                    <a asp-controller="Account" asp-action="Register">Реєстрація</a>
+                }
+            </div>
+        </nav>
+    </header>
+    <main class="wrapper main">@RenderBody()</main>
+    <footer class="wrapper foot">Лабораторна робота №12 · ASP.NET Core MVC · EF Core · Identity</footer>
+</body>
+</html>

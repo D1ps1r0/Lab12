@@ -1,0 +1,13 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+<div class="panel"><p class="eyebrow">@Model.Category?.Name</p><h1>@Model.Name</h1><p>@Model.Description</p><p class="price">@Model.Price.ToString("N2") грн</p>
+    <div class="actions"><a asp-action="Index">До каталогу</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a class="btn" asp-action="Edit" asp-route-id="@Model.Id">Редагувати</a>
+        <a class="danger" asp-action="Delete" asp-route-id="@Model.Id">Видалити</a>
+    }
+    </div>
+</div>

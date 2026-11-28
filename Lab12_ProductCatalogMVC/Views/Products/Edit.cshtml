@@ -1,0 +1,6 @@
+@model ProductInputModel
+@{
+    ViewData["Title"] = "Редагувати товар";
+    var productId = ViewContext.RouteData.Values["id"];
+}
+<div class="panel narrow"><h1>Редагування товару</h1><form method="post" asp-action="Edit" asp-route-id="@productId"><partial name="_ProductForm" model="Model" /></form></div>
